@@ -1,3 +1,3 @@
 # Zido games – test site
 
-Static test build of «غرفتي المرتبة» (v5) and «حديقتنا النظيفة». Deployed on Vercel.
+Static test site for the Zido games, books and videos. Deployed on Vercel.
