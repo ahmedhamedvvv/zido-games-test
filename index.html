@@ -7,111 +7,179 @@
 <title>شركة غراس – كتب وفيديوهات وألعاب</title>
 <meta name="theme-color" content="#013366">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta name="description" content="كتب تفاعلية وفيديوهات وألعاب للأطفال من شركة غراس.">
+<meta property="og:title" content="شركة غراس">
+<meta property="og:description" content="كتب تفاعلية وفيديوهات وألعاب للأطفال من «عالم زيدو»">
+<meta property="og:image" content="https://zido-games-test.vercel.app/share.jpg">
+<meta property="og:url" content="https://zido-games-test.vercel.app/">
+<meta property="og:type" content="website">
 <style>
   @font-face { font-family:Cairo; src:url(/cairo-ar.woff2) format("woff2"); font-weight:500 900; font-display:swap; unicode-range:U+0600-06FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC; }
   @font-face { font-family:Cairo; src:url(/cairo.woff2) format("woff2"); font-weight:500 900; font-display:swap; unicode-range:U+0000-00FF, U+2000-206F; }
-  :root { --navy:#013366; --green:#006c2b; --orange:#e56818; --mist:#f2f6fa; --pale:#e6f2ea; --ink:#0b2545; }
+  :root { --navy:#013366; --green:#006c2b; --leaf:#5dad4e; --orange:#e56818; --mist:#f2f6fa; --pale:#e6f2ea; --ink:#0b2545; --grey:#5b6b7c; --line:#e3e9f0; }
   * { box-sizing:border-box; }
-  body { margin:0; color:var(--ink); background:var(--mist); font:500 17px/1.8 Cairo, Arial, sans-serif; }
-  header, footer { color:#fff; background:var(--navy) url(/pattern.svg) center top; text-align:center; }
-  header { padding:max(44px, env(safe-area-inset-top)) 20px 0; }
-  header::after { content:""; display:block; height:10px; margin:40px -20px 0; background:linear-gradient(to left, var(--orange) 20%, var(--green) 20% 40%, transparent 40%); }
-  header img { display:block; width:clamp(210px, 28vw, 300px); height:auto; margin:0 auto 34px; }
-  h1 { margin:0; font-size:clamp(38px, 6vw, 60px); font-weight:900; line-height:1.4; }
-  header p { margin:4px 0 0; font-size:clamp(17px, 2.4vw, 22px); }
-  main { max-width:1120px; margin-inline:auto; padding:8px max(20px, env(safe-area-inset-right)) 64px max(20px, env(safe-area-inset-left)); }
-  section { margin-top:48px; }
-  h2 { margin:0 0 22px; font-size:clamp(30px, 4vw, 38px); font-weight:800; line-height:1.4; color:var(--navy); }
-  h2::after { content:""; display:block; width:104px; height:7px; margin-top:6px; border-radius:9px; background:linear-gradient(to left, var(--navy) 70%, var(--orange) 70%); }
-  .grid { display:grid; gap:24px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
-  .card {
-    display:flex; flex-direction:column; overflow:hidden; color:inherit; text-decoration:none;
-    background:#fff; border-radius:22px; box-shadow:0 8px 28px #0133661f; transition:transform .15s, box-shadow .15s;
+  html { scroll-behavior:smooth; scroll-padding-top:108px; }
+  body { margin:0; color:var(--ink); background:#fff; font:500 17px/1.8 Cairo, Arial, sans-serif; }
+  h1, h2, h3, p, dl, dd { margin:0; }
+  a { color:inherit; text-decoration:none; }
+  :focus-visible { outline:3px solid var(--orange); outline-offset:4px; border-radius:8px; }
+  .wrap { max-width:1200px; margin-inline:auto; padding-inline:max(20px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-left)); }
+
+  .bar { position:sticky; top:0; z-index:2; background:#fff; border-bottom:1px solid var(--line); }
+  .bar .wrap { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-block:12px; }
+  .bar img { display:block; width:136px; height:auto; }
+  nav { display:flex; gap:clamp(14px, 3vw, 40px); font-size:18px; font-weight:700; color:var(--navy); }
+  nav a { padding:8px 0; border-bottom:3px solid transparent; }
+  nav a:hover { border-color:var(--orange); }
+
+  .hero { position:relative; overflow:hidden; color:#fff; background:var(--navy) url(/pattern.svg) center top; }
+  .hero::after { content:""; position:absolute; inset:auto 0 0; height:10px; background:linear-gradient(to left, var(--orange) 20%, var(--green) 20% 40%, transparent 40%); }
+  .hero .wrap { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.1fr); align-items:center; gap:24px; }
+  .hero h1 { font-size:clamp(44px, 6.6vw, 84px); font-weight:900; line-height:1.25; }
+  .hero .slogan { margin-top:8px; font-size:clamp(21px, 2.5vw, 30px); text-wrap:balance; font-weight:700; line-height:1.5; }
+  .hero .what { margin-top:14px; text-wrap:pretty; max-width:30em; font-size:clamp(17px, 1.6vw, 20px); color:#dbe5ef; }
+  .cta { display:inline-block; margin-top:30px; padding:10px 34px; border-radius:99px; background:var(--orange); font-size:20px; font-weight:700; }
+  .cta:hover { background:#d15b10; }
+  .sprig { display:block; width:100%; height:auto; }
+  .sprig > path { fill:none; stroke:var(--leaf); stroke-width:9; stroke-linecap:round; stroke-dasharray:1; animation:stem .7s ease-out both; }
+  .sprig .leaf { transform-box:view-box; animation:grow .8s cubic-bezier(.2, .9, .3, 1.1) both; }
+  .sprig .l1 { transform-origin:318px 418px; animation-delay:.35s; }
+  .sprig .l2 { transform-origin:304px 470px; animation-delay:.5s; }
+  .sprig .l3 { transform-origin:309px 536px; animation-delay:.65s; }
+  @keyframes stem { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+  @keyframes grow { from { transform:scale(0) rotate(-14deg); } }
+
+  section { padding-top:72px; }
+  h2 { display:flex; align-items:center; gap:24px; margin-bottom:28px; font-size:clamp(30px, 3.4vw, 38px); font-weight:800; line-height:1.4; color:var(--navy); }
+  h2::after { content:""; flex:1; height:2px; background:var(--line); }
+  .grid { display:grid; gap:28px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .card { display:flex; flex-direction:column; overflow:hidden; background:var(--mist); border-radius:24px; transition:box-shadow .2s; }
+  .card:focus-visible { border-radius:24px; }
+  .pic { position:relative; overflow:hidden; }
+  .pic img { display:block; width:100%; height:100%; aspect-ratio:16/9; object-fit:cover; transition:transform .4s; }
+  .play::after { content:""; position:absolute; inset:0; margin:auto; width:84px; height:84px; border-radius:50%;
+    background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 84'%3E%3Cpath d='M34 26v32l26-16z' fill='%23013366' stroke='%23013366' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  @media (hover:hover) {
+    .card:hover { box-shadow:0 18px 44px #01336626; }
+    .card:hover img { transform:scale(1.03); }
+    .card:hover .go { background:#00521f; }
   }
-  .card:active { transform:scale(.985); }
-  .card:focus-visible { outline:4px solid var(--orange); outline-offset:4px; }
-  @media (hover:hover) { .card:hover { transform:translateY(-4px); box-shadow:0 16px 38px #01336633; } }
-  .card img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; }
-  .body { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:20px 24px 26px; }
-  h3 { margin:0; font-size:clamp(22px, 3vw, 26px); font-weight:700; line-height:1.5; color:var(--navy); }
-  .body p { margin:0; }
-  ul { list-style:none; display:flex; flex-wrap:wrap; gap:8px; margin:0 0 6px; padding:0; font-size:16px; font-weight:700; line-height:1.5; }
-  li { padding:3px 14px; border-radius:99px; color:var(--green); background:var(--pale); }
-  .go { margin-top:auto; padding:7px 30px; border-radius:99px; background:var(--green); color:#fff; font-size:19px; font-weight:700; }
+  .body { flex:1; display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:24px 28px 30px; }
+  h3 { font-size:26px; font-weight:800; line-height:1.4; color:var(--navy); }
+  dl { width:100%; margin:4px 0 12px; border-top:1px solid #d3dde8; }
+  dl div { display:flex; justify-content:space-between; gap:16px; padding:7px 0; border-bottom:1px solid #d3dde8; }
+  dt { color:var(--grey); }
+  dd { font-weight:700; color:var(--navy); text-align:left; }
+  .go { margin-top:auto; padding:8px 34px; border-radius:99px; background:var(--green); color:#fff; font-size:19px; font-weight:700; transition:background .2s; }
+
+  .about { display:grid; gap:28px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+  .about h3 { display:inline-block; margin-bottom:10px; padding:2px 18px; border-radius:99px; font-size:19px; color:var(--green); background:var(--pale); }
+  .about p { font-size:19px; }
+
+  footer { margin-top:88px; color:#fff; background:var(--navy) url(/pattern.svg) center top; border-top:5px solid var(--green); }
+  footer .wrap { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px; padding-block:40px max(40px, env(safe-area-inset-bottom)); }
+  footer img { display:block; width:190px; height:auto; }
+  footer p { font-size:20px; font-weight:700; }
+
   @media (min-width:800px) {
     .card:only-child { flex-direction:row; }
-    .card:only-child img { width:58%; }
-    .card:only-child .body { justify-content:center; gap:12px; padding:24px 32px; }
-    .card:only-child .go { margin-top:4px; }
+    .card:only-child .pic { width:60%; }
+    .card:only-child .body { justify-content:center; padding:32px 40px; }
+    .card:only-child .go { margin-top:6px; }
   }
-  footer { border-top:5px solid var(--green); padding:26px 20px max(28px, env(safe-area-inset-bottom)); }
-  footer p { margin:0; }
-  footer p:first-child { font-size:20px; font-weight:700; }
-  @media (prefers-reduced-motion:reduce) { .card { transition:none; } }
+  @media (max-width:799px) {
+    html { scroll-padding-top:84px; }
+    .bar img { width:110px; }
+    nav { font-size:16px; }
+    nav a:last-child { display:none; }
+    .hero .wrap { grid-template-columns:1fr; gap:0; padding-top:36px; }
+    .hero .text { text-align:center; }
+    .hero .what { margin-inline:auto; }
+    .sprig { max-width:560px; margin:8px auto 0; }
+    section { padding-top:52px; }
+    .body { padding:20px 22px 26px; }
+    footer .wrap { flex-direction:column; text-align:center; }
+  }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *, *::after { animation:none !important; transition:none !important; } }
 </style>
 </head>
 <body>
-<header>
-  <img src="/ghiras-logo-white.svg" alt="شعار غراس للتنمية والخدمات التعليمية" width="1000" height="617">
-  <h1>شركة غراس</h1>
-  <p>كتب وفيديوهات وألعاب «عالم زيدو»</p>
-</header>
-<main>
-  <section>
+<header class="bar"><div class="wrap">
+  <a href="/"><img src="/ghiras-logo.svg" alt="غراس" width="1000" height="519"></a>
+  <nav><a href="#books">الكتب</a><a href="#videos">الفيديوهات</a><a href="#games">الألعاب</a><a href="#about">عن غراس</a></nav>
+</div></header>
+<div class="hero"><div class="wrap">
+  <div class="text">
+    <h1>شركة غراس</h1>
+    <p class="slogan">الاستثمار الأمثل في جيل المستقبل</p>
+    <p class="what">كتب تفاعلية وفيديوهات وألعاب من «عالم زيدو»، يقرؤها الطفل ويشاهدها ويلعبها.</p>
+    <a class="cta" href="#books">تصفّح الأعمال</a>
+  </div>
+  <svg class="sprig" viewBox="0 0 640 626" role="img" aria-label="ثلاث أوراق نبات فيها صور من الكتاب والحلقة واللعبة"><g class="leaf l1"><clipPath id="a"><path id="ap" transform="translate(318 418) rotate(37) scale(4.839 4.650)" d="M0 0C-30 -6-38 -42-24 -68C-16 -84-5 -93 2 -100C11 -88 30 -72 32 -46C34 -22 18 -4 0 0Z"/></clipPath><use href="#ap" fill="#013366" stroke="#013366" stroke-width="7"/><image clip-path="url(#a)" href="/hv.webp" x="240" y="-12" width="420" height="443" preserveAspectRatio="xMidYMid slice"/></g><g class="leaf l2"><clipPath id="b"><path id="bp" transform="translate(304 470) rotate(-47) scale(4.516 4.050)" d="M0 0C-30 -6-38 -42-24 -68C-16 -84-5 -93 2 -100C11 -88 30 -72 32 -46C34 -22 18 -4 0 0Z"/></clipPath><use href="#bp" fill="#013366" stroke="#013366" stroke-width="7"/><image clip-path="url(#b)" href="/hb.webp" x="-66" y="124" width="452" height="428" preserveAspectRatio="xMidYMid slice"/></g><g class="leaf l3"><clipPath id="c"><path id="cp" transform="translate(309 536) rotate(74) scale(2.839 3.060)" d="M0 0C-30 -6-38 -42-24 -68C-16 -84-5 -93 2 -100C11 -88 30 -72 32 -46C34 -22 18 -4 0 0Z"/></clipPath><use href="#cp" fill="#013366" stroke="#013366" stroke-width="7"/><image clip-path="url(#c)" href="/hg.webp" x="276" y="396" width="330" height="242" preserveAspectRatio="xMidYMid slice"/></g><path pathLength="1" d="M312 650C304 560 296 490 318 418"/></svg>
+</div></div>
+<main class="wrap">
+  <section id="books">
     <h2>الكتب</h2>
     <div class="grid">
       <a class="card" href="/miftah/">
-        <img src="/miftah.jpg" alt="غلاف كتاب مفتاح النور: مفتاح ذهبي فوق كتاب مفتوح بين الغيوم" width="1100" height="619">
+        <div class="pic"><img src="/miftah.jpg" alt="غلاف كتاب مفتاح النور: مفتاح ذهبي فوق كتاب مفتوح بين الغيوم" width="1100" height="619"></div>
         <div class="body">
           <h3>مفتاح النور</h3>
           <p>كتاب تفاعلي نتأمّل فيه السماء والأرض، ونكتشف أن الله وحده خالق كل شيء.</p>
-          <ul><li>المستوى الثاني</li><li>مقصد 4</li><li>درب النور: المحطة الأولى</li><li>10 صفحات</li></ul>
+          <dl><div><dt>المستوى</dt><dd>الثاني</dd></div><div><dt>المقصد</dt><dd>4</dd></div><div><dt>درب النور</dt><dd>المحطة الأولى</dd></div><div><dt>عدد الصفحات</dt><dd>10</dd></div></dl>
           <span class="go">افتح الكتاب</span>
         </div>
       </a>
     </div>
   </section>
-  <section>
+  <section id="videos">
     <h2>الفيديوهات</h2>
     <div class="grid">
       <a class="card" href="/iqra/">
-        <img src="/iqra.jpg" alt="لقطة من الحلقة: كتاب اقرأ على خريطة درب النور" width="1100" height="619">
+        <div class="pic play"><img src="/iqra.jpg" alt="لقطة من الحلقة: كتاب اقرأ على خريطة درب النور" width="1100" height="619"></div>
         <div class="body">
           <h3>اقرأ – بداية النور</h3>
           <p>تسابق علامات الترقيم الوقت لتصل إلى كتاب «اقرأ»، وتتعرّف قصة نزول الوحي وفضل القراءة.</p>
-          <ul><li>علامات الترقيم: الحلقة الخامسة</li><li>مقصد 4</li><li>درب النور: المحطة الخامسة</li><li>8 دقائق ونصف</li></ul>
+          <dl><div><dt>الحلقة</dt><dd>الخامسة</dd></div><div><dt>المقصد</dt><dd>4</dd></div><div><dt>درب النور</dt><dd>المحطة الخامسة</dd></div><div><dt>المدة</dt><dd>8 دقائق ونصف</dd></div></dl>
           <span class="go">شاهد الحلقة</span>
         </div>
       </a>
     </div>
   </section>
-  <section>
+  <section id="games">
     <h2>الألعاب</h2>
     <div class="grid">
       <a class="card" href="/mukhayyam/">
-        <img src="/mukhayyam.webp" alt="لقطة من لعبة مخيّم المغامرة" width="1100" height="619">
+        <div class="pic"><img src="/mukhayyam.webp" alt="لقطة من لعبة مخيّم المغامرة" width="1100" height="619"></div>
         <div class="body">
           <h3>مخيّم المغامرة</h3>
           <p>أجهّز حقيبتي وأنصب خيمتنا.</p>
-          <ul><li>وحدة «أنا مسؤول»</li></ul>
+          <dl><div><dt>الوحدة</dt><dd>أنا مسؤول</dd></div></dl>
           <span class="go">العب</span>
         </div>
       </a>
       <a class="card" href="/shahina/">
-        <img src="/shahina.webp" alt="لقطة من لعبة شاحنتي العجيبة" width="1100" height="520">
+        <div class="pic"><img src="/shahina.webp" alt="لقطة من لعبة شاحنتي العجيبة" width="1100" height="520"></div>
         <div class="body">
           <h3>شاحنتي العجيبة</h3>
           <p>أسوق شاحنتي وأعيد الألوان إلى المدينة.</p>
-          <ul><li>وحدة «أنا مسؤول»</li></ul>
+          <dl><div><dt>الوحدة</dt><dd>أنا مسؤول</dd></div></dl>
           <span class="go">العب</span>
         </div>
       </a>
     </div>
   </section>
+  <section id="about">
+    <h2>عن غراس</h2>
+    <div class="about">
+      <div><h3>رؤيتنا</h3><p>أن نكون مرجعًا تربويًا موثوقًا في تطوير التعليم وتمكين المعلم والمربي.</p></div>
+      <div><h3>رسالتنا</h3><p>تقديم استشارات وبرامج تدريبية ومناهج تربوية عالية الجودة، لخدمة المؤسسات التعليمية والمعلمين والأسر.</p></div>
+    </div>
+  </section>
 </main>
-<footer>
-  <p>غراس للتنمية والخدمات التعليمية</p>
+<footer><div class="wrap">
+  <img src="/ghiras-logo-white.svg" alt="غراس للتنمية والخدمات التعليمية" width="1000" height="617">
   <p>الاستثمار الأمثل في جيل المستقبل</p>
-</footer>
+</div></footer>
 </body>
 </html>
